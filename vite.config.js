@@ -9,7 +9,7 @@ const base = process.env.VITE_BASE_PATH || (process.env.GITHUB_ACTIONS === 'true
   : '/');
 
 export default defineConfig({
-  base,
+  base: '/plain-english-statistical-analyser/',
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',

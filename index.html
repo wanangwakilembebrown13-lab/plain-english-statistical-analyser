@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173b57" />
+    <meta name="description" content="A privacy-first, browser-based statistical analysis tool." />
+    <title>Plain-English Statistical Analyser</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Plain-English Statistical Analyser home">
+          <span class="brand-mark">Σ</span>
+          <span><strong>Plain-English</strong><small>Statistical Analyser</small></span>
+        </a>
+        <div class="top-actions"><span class="privacy-chip"><i></i> Data stays on this device</span><button class="button button-quiet" id="sampleButton">Load sample data</button></div>
+      </header>
+      <main id="top" class="page-shell">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">PRIVATE · OFFLINE-READY · REPRODUCIBLE</p>
+            <h1>Turn your data into <em>understandable</em> evidence.</h1>
+            <p>Explore datasets, compare groups, study relationships, fit regression models and create clear research reports — directly in your browser.</p>
+            <div class="hero-points"><span>✓ No account</span><span>✓ No data upload</span><span>✓ Academic and business explanations</span></div>
+          </div>
+          <div class="hero-symbol" aria-hidden="true"><div class="symbol-ring">Σ</div><div class="symbol-dots">▰ ▰ ▰</div></div>
+        </section>
+
+        <section class="upload-card panel" id="uploadPanel">
+          <div class="section-heading"><div><p class="eyebrow">STEP 1</p><h2>Bring in your dataset</h2><p>Supported: CSV, Excel, JSON, Stata, SPSS, SAS and Parquet.</p></div><span class="step-number">01</span></div>
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <span class="upload-icon">↑</span><strong>Drop your file here, or browse</strong><span>CSV · XLSX · XLS · JSON · DTA · SAV · POR · SAS7BDAT · XPT · PARQUET</span>
+            <input id="fileInput" type="file" accept=".csv,.txt,.xlsx,.xls,.json,.dta,.sav,.por,.sas7bdat,.xpt,.parquet" />
+          </label>
+          <p class="privacy-note"><strong>Privacy note:</strong> selected data is processed in browser memory. It is not sent to an application server or saved by this app. Do not upload data to a shared/public computer. Exported files are saved only when you choose to download them.</p>
+          <div id="loadMessage" class="load-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="workspace" class="workspace hidden">
+          <div class="dataset-heading">
+            <div><p class="eyebrow">STEP 2 · EXPLORE</p><h2 id="datasetName">Dataset</h2><p id="datasetMeta" class="muted"></p></div>
+            <div class="dataset-actions"><button class="button button-secondary" id="exportCsvDataButton">↓ Clean data CSV</button><button class="button button-secondary" id="exportXlsxDataButton">↓ Clean data Excel</button><button class="button button-quiet" id="cleanButton">Clean empty / duplicate rows</button><button class="button button-quiet" id="clearButton">Clear dataset</button></div>
+          </div>
+          <div id="overviewCards" class="metric-grid"></div>
+          <div class="content-grid">
+            <section class="panel data-panel">
+              <div class="panel-title-row"><div><p class="eyebrow">DATA QUALITY</p><h3>Health check</h3></div><span class="subtle-tag">Before analysis</span></div>
+              <div id="healthWarnings" class="health-list"></div>
+              <div class="panel-title-row table-title"><div><p class="eyebrow">DATA PREVIEW</p><h3>First rows</h3></div><span id="previewCount" class="subtle-tag"></span></div>
+              <div class="table-scroll"><table id="previewTable" class="data-table"></table></div>
+            </section>
+            <section class="panel profile-panel">
+              <div class="panel-title-row"><div><p class="eyebrow">VARIABLES</p><h3>Column profiles</h3></div><span class="subtle-tag">Auto-detected</span></div>
+              <div class="table-scroll"><table id="profileTable" class="data-table"></table></div>
+              <div class="profile-legend"><span><b class="legend-dot numeric"></b> Numeric</span><span><b class="legend-dot categorical"></b> Categorical</span><span><b class="legend-dot date"></b> Date-like</span></div>
+            </section>
+          </div>
+
+          <section class="panel analysis-panel" id="analysisPanel">
+            <div class="section-heading"><div><p class="eyebrow">STEP 3 · ANALYSE</p><h2>Choose an analysis</h2><p>Use several variables together where the method requires them.</p></div><span class="step-number">02</span></div>
+            <div class="analysis-tabs" role="tablist" aria-label="Analysis types">
+              <button class="analysis-tab active" data-mode="descriptive">Descriptive</button>
+              <button class="analysis-tab" data-mode="groups">Group comparison</button>
+              <button class="analysis-tab" data-mode="correlation">Correlation</button>
+              <button class="analysis-tab" data-mode="regression">Multiple regression</button>
+              <button class="analysis-tab" data-mode="categorical">Categorical association</button>
+            </div>
+            <div id="analysisControls" class="analysis-controls"></div>
+            <div class="analysis-run-row"><div id="analysisHint" class="muted">Start with a summary of every variable.</div><button id="runAnalysisButton" class="button button-primary">Run analysis <span>→</span></button></div>
+          </section>
+
+          <section class="panel results-panel hidden" id="resultsPanel">
+            <div class="panel-title-row"><div><p class="eyebrow">STEP 4 · INTERPRET</p><h2>Analysis results</h2></div><span class="result-status">Generated locally</span></div>
+            <div class="mode-switch" role="group" aria-label="Interpretation style"><button class="mode-button active" data-report-mode="academic">Academic mode</button><button class="mode-button" data-report-mode="plain">Plain-English mode</button></div>
+            <div id="interpretation" class="interpretation-box"></div>
+            <div id="resultDetails" class="result-details"></div>
+            <details class="math-details"><summary>Show me the math and method choices</summary><div id="mathExplanation"></div></details>
+            <div class="export-row"><div><strong>Export your work</strong><span>Reports include methods, warnings, results and interpretation.</span></div><div class="export-buttons"><button id="pdfButton" class="button button-secondary">↓ PDF report</button><button id="docxButton" class="button button-secondary">↓ Word report</button><button id="csvResultsButton" class="button button-quiet">↓ Results CSV</button><button id="xlsxResultsButton" class="button button-quiet">↓ Results Excel</button></div></div>
+          </section>
+        </section>
+        <footer class="footer"><span>Plain-English Statistical Analyser · Version 2.0</span><span>Client-side processing · Statistical results require researcher judgement</span></footer>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

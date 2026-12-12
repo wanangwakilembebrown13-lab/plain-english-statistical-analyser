@@ -1,0 +1,26 @@
+{
+  "name": "plain-english-statistical-analyser",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A privacy-first, offline-capable browser statistical analysis PWA for CSV, Excel and statistical datasets.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@irbisadm/statfmt": "^0.1.1",
+    "chart.js": "^4.6.3",
+    "docx": "^9.16.2",
+    "hyparquet": "^1.35.0",
+    "jspdf": "^4.2.1",
+    "papaparse": "^5.7.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
